@@ -15,7 +15,10 @@ public class MainMenu : MonoBehaviour
 
     public void Quit()
     {
-        Application.Quit();
-        Debug.Log("Player Has Quit The Game");
+    #if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false; // stops Play mode in the editor
+    #else
+            Application.Quit(); // closes the built game
+    #endif
     }
 }

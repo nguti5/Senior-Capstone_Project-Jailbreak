@@ -179,4 +179,28 @@ public sealed class GameAudio : MonoBehaviour
         GUILayout.FlexibleSpace();
         if (GUILayout.Button("Done")) CloseOptions();
     }
+
+    public static float MasterVolume
+    {
+        get => instance != null ? instance.volume : 1f;
+        set
+        {
+            if (instance == null) return;
+            instance.volume = Mathf.Clamp01(value);
+            instance.ApplySettings();
+            PlayerPrefs.SetFloat(VolumeKey, instance.volume);
+        }
+    }
+
+    public static bool Muted
+    {
+        get => instance != null && instance.muted;
+        set
+        {
+            if (instance == null) return;
+            instance.muted = value;
+            instance.ApplySettings();
+            PlayerPrefs.SetInt(MuteKey, value ? 1 : 0);
+        }
+    }
 }
