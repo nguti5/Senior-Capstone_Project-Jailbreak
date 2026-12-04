@@ -11,6 +11,12 @@ public class PlayerInteractor : MonoBehaviour
     private InteractableGlow currentGlow;
     private IInteractible currentInteractible;
 
+    private void Awake()
+    {
+        if (interactionPrompt == null)
+            interactionPrompt = FindAnyObjectByType<InteractionPromptUI>(FindObjectsInactive.Include);
+    }
+
     private void OnEnable()
     {
         interactionReference.action.Enable();

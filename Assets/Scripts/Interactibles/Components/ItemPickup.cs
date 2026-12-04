@@ -39,7 +39,11 @@ public class ItemPickup : MonoBehaviour, IInteractible
         isClaiming = false;
 
         if (success) Collected();
-        else Debug.LogWarning("Couldn't collect " + itemId + ". Try again.");
+        else 
+        {
+            SignalLostPopup.Show();
+            Debug.LogWarning("Couldn't collect " + itemId + ". Try again.");
+        }
     }
 
     private void Collected()

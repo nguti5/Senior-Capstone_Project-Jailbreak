@@ -63,16 +63,20 @@ public static class SaveManager
         return (s != null && !string.IsNullOrEmpty(s.resumeScene)) ? s.resumeScene : "Tutorial";
     }
 
-    static void SaveCurrent()
-    {
-        if (LegacyCatalogManager.Instance == null) return;
+static void SaveCurrent(bool retried = false)
+{
+    if (LegacyCatalogManager.Instance == null) return;
 
-        LegacyCatalogManager.Instance.SaveSlot(CurrentSlot, ok =>
-        {
-            if (!ok)
-                Debug.LogWarning("Couldn't save progress.");
-        });
-    }
+    LegacyCatalogManager.Instance.SaveSlot(CurrentSlot, ok =>
+    {
+        if (ok) return;
+
+        if (!retried) { SaveCurrent(true); return; }   // quiet second attempt
+
+        Debug.LogWarning("Lost Connection. Couldn't save progress.");
+        SignalLostPopup.Show();
+    });
+}
 
     public static void ClearProgress(string[] prefixes)
     {

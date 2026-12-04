@@ -260,6 +260,7 @@ public class LegacyCatalogManager : MonoBehaviour
 
             if (request.result != UnityWebRequest.Result.Success)
             {
+                SignalLostPopup.Show();
                 Debug.LogError(
                     "Legacy login failed: " +
                     request.downloadHandler.text
@@ -276,6 +277,7 @@ public class LegacyCatalogManager : MonoBehaviour
 
             if (string.IsNullOrEmpty(sessionTicket))
             {
+                SignalLostPopup.Show();
                 Debug.LogError("Legacy login returned no session ticket.");
                 yield break;
             }
@@ -308,6 +310,7 @@ public class LegacyCatalogManager : MonoBehaviour
 
             if (request.result != UnityWebRequest.Result.Success)
             {
+                SignalLostPopup.Show();
                 Debug.LogError(
                     "Catalog request failed: " +
                     request.downloadHandler.text
@@ -352,6 +355,7 @@ public class LegacyCatalogManager : MonoBehaviour
 
             if (request.result != UnityWebRequest.Result.Success)
             {
+                SignalLostPopup.Show();
                 Debug.LogError(
                     "Inventory request failed: " +
                     request.downloadHandler.text

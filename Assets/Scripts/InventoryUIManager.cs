@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
@@ -10,12 +9,7 @@ public class InventoryUIManager : MonoBehaviour
     [SerializeField] private Transform inventoryItemContainer;
     [SerializeField] private GameObject inventorySlotPrefab;
 
-    [Header("Player Controls")]
-    [SerializeField] private PlayerController playerController;
-    [SerializeField] private PlayerInteractor playerInteractor;
-
-    private LegacyCatalogManager catalogManager;
-    private bool inventoryOpen = false;
+    private LegacyCatalogManager catalogManager => LegacyCatalogManager.Instance;
 
     private void Awake()
     {
@@ -25,75 +19,39 @@ public class InventoryUIManager : MonoBehaviour
 
     private void Start()
     {
-        catalogManager = LegacyCatalogManager.Instance;
-
-        if (catalogManager == null)
-            catalogManager = FindFirstObjectByType<LegacyCatalogManager>();
-
-        if (catalogManager == null)
-            Debug.LogError("LegacyCatalogManager was not found!");
-
         if (inventoryPanel == null)
+        {
             Debug.LogError("Inventory Panel has not been assigned!");
+            return;
+        }
 
+        inventoryPanel.SetActive(false);
         Debug.Log("Inventory UI initialized!");
     }
 
     private void Update()
     {
-        if (inventoryPanel == null || Keyboard.current == null)
-            return;
+        if (inventoryPanel == null || Keyboard.current == null) return;
+        if (!Keyboard.current.iKey.wasPressedThisFrame) return;
 
-        if (Keyboard.current.iKey.wasPressedThisFrame)
-        {
-            if (inventoryOpen)
-                CloseInventory();
-            else
-                OpenInventory();
-        }
-    }
+        var playerController = FindAnyObjectByType<PlayerController>();
+        var playerInteractor = FindAnyObjectByType<PlayerInteractor>();
+        if (playerController == null) return;   // no player in this scene (menus), so ignore I
 
-    private void OpenInventory()
-    {
-        inventoryOpen = true;
-        inventoryPanel.SetActive(true);
+        bool isOpen = inventoryPanel.activeSelf;
+        inventoryPanel.SetActive(!isOpen);
 
-        RefreshInventoryUI();
+        if (!isOpen) RefreshInventoryUI();
+        if (playerController) playerController.enabled = isOpen;
+        if (playerInteractor) playerInteractor.enabled = isOpen;
+        Cursor.lockState = isOpen ? CursorLockMode.Locked : CursorLockMode.None;
+        Cursor.visible = !isOpen;
 
-        if (playerController != null)
-            playerController.enabled = false;
-
-        if (playerInteractor != null)
-            playerInteractor.enabled = false;
-
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
-
-        Debug.Log("Inventory opened!");
-    }
-
-    private void CloseInventory()
-    {
-        inventoryOpen = false;
-        inventoryPanel.SetActive(false);
-
-        if (playerController != null)
-            playerController.enabled = true;
-
-        if (playerInteractor != null)
-            playerInteractor.enabled = true;
-
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-
-        Debug.Log("Inventory closed!");
+        Debug.Log(isOpen ? "Inventory closed!" : "Inventory opened!");
     }
 
     private void RefreshInventoryUI()
     {
-        if (catalogManager == null)
-            catalogManager = LegacyCatalogManager.Instance;
-
         if (catalogManager == null ||
             inventoryItemContainer == null ||
             inventorySlotPrefab == null)

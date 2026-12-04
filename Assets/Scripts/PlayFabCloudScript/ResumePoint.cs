@@ -4,19 +4,33 @@ using UnityEngine.SceneManagement;
 
 public class ResumePoint : MonoBehaviour
 {
-    [Header("Popup (optional)")]
+    [Header("Checkpoint popup")]
     [SerializeField] private GameObject panel;
     [SerializeField] private float delay = 1f;
     [SerializeField] private float showSeconds = 3f;
 
-    private IEnumerator Start()
-    {
-        string scene = SceneManager.GetActiveScene().name;
-        Debug.Log("ResumePoint started in " + scene);
+    private void Awake() { if (panel != null) panel.SetActive(false); }
+    private void OnEnable() => SceneManager.sceneLoaded += OnSceneLoaded;
+    private void OnDisable() => SceneManager.sceneLoaded -= OnSceneLoaded;
 
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (mode != LoadSceneMode.Single) return;   // ignore battles
+
+        StopAllCoroutines();
         if (panel != null) panel.SetActive(false);
 
-        SaveManager.SetResumeScene(scene);
+        StartCoroutine(Record(scene.name));
+    }
+
+    private IEnumerator Record(string sceneName)
+    {
+        yield return null;
+
+        // only save if the room has a player
+        if (FindAnyObjectByType<PlayerController>() == null) yield break;
+
+        SaveManager.SetResumeScene(sceneName);
 
         if (panel == null || !SaveManager.HasSave(SaveManager.CurrentSlot)) yield break;
 

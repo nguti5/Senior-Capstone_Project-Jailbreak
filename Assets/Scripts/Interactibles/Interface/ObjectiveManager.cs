@@ -21,7 +21,7 @@ public class ObjectiveManager : MonoBehaviour
 {
     public static ObjectiveManager Instance;
 
-    [Header("UI")]
+    [Header("UI (filled automatically from the persistent ObjectiveHUD)")]
     public GameObject panel;
     public TMP_Text objectiveText;
 
@@ -51,7 +51,15 @@ public class ObjectiveManager : MonoBehaviour
     void Awake()
     {
         Instance = this;
-        panel.SetActive(false);
+
+        if (ObjectiveHUD.Instance != null)
+        {
+            panel = ObjectiveHUD.Instance.panel;
+            objectiveText = ObjectiveHUD.Instance.objectiveText;
+            panelRect = ObjectiveHUD.Instance.panelRect;
+        }
+
+        if (panel != null) panel.SetActive(false);
     }
 
     void Start()
@@ -72,7 +80,7 @@ public class ObjectiveManager : MonoBehaviour
         {
             completed++;
         }
-
+        
         if (completed >= objectives.Count)
         {
             finished = true;
@@ -122,7 +130,7 @@ public class ObjectiveManager : MonoBehaviour
     }
 
     // Callable from UnityEvents, e.g. SceneDoor's On Before Load
-   public void Complete(string objectiveId)
+    public void Complete(string objectiveId)
     {
         // list hasn't started or is already finished: still record the checkpoint
         if (!started || finished)
@@ -149,7 +157,11 @@ public class ObjectiveManager : MonoBehaviour
 
     void OnDestroy()
     {
-        if (Instance == this) Instance = null;
+        if (Instance == this)
+        {
+            Instance = null;
+            if (panel != null) panel.SetActive(false);   // hide when leaving the room
+        }
     }
 
     bool IsActive() => started && !finished && completed < objectives.Count;
@@ -189,7 +201,6 @@ public class ObjectiveManager : MonoBehaviour
     {
         yield return new WaitForSecondsRealtime(finishDelay);   // lets the player see the last box checked
         if (hidePanelWhenDone) panel.SetActive(false);
-        Debug.Log("ObjectiveManager: all objectives complete, firing On All Complete");
         onAllComplete?.Invoke();
     }
 
@@ -240,13 +251,5 @@ public class ObjectiveManager : MonoBehaviour
     {
         if (finished)
             onAllComplete?.Invoke();
-    }
-
-    public bool IsObjectiveDone(string id)
-    {
-        if (SaveManager.IsComplete(id)) return true;
-
-        int index = objectives.FindIndex(o => o.id == id);
-        return index >= 0 && index < completed;
     }
 }

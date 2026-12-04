@@ -10,7 +10,18 @@ public class LoadMenu : MonoBehaviour
     IEnumerator Start()
     {
         foreach (var label in slotLabels) label.text = "Loading...";
-        while (!SaveManager.Loaded) yield return null;
+
+        float waited = 0f;
+        while (!SaveManager.Loaded)
+        {
+            waited += Time.unscaledDeltaTime;
+            if (waited > 10f)
+            {
+                SignalLostPopup.Show();
+                yield break;
+            }
+            yield return null;
+        }
         Refresh();
     }
 
@@ -24,6 +35,7 @@ public class LoadMenu : MonoBehaviour
     {
         if (!SaveManager.Loaded)
         {
+            SignalLostPopup.Show();
             Debug.LogWarning("Save data hasn't loaded. Start from title page.");
             return;
         }
@@ -35,7 +47,11 @@ public class LoadMenu : MonoBehaviour
     public void DeleteSlot(int slot)
     {
         if (LegacyCatalogManager.Instance == null) return;
-        LegacyCatalogManager.Instance.DeleteSlot(slot, ok => { if (ok) Refresh(); });
+        LegacyCatalogManager.Instance.DeleteSlot(slot, ok => 
+        { 
+            if (ok) Refresh();
+            else SignalLostPopup.Show();
+        });
     }
 
     public void Back()
