@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public sealed class GameAudio : MonoBehaviour
 {
@@ -17,6 +18,7 @@ public sealed class GameAudio : MonoBehaviour
     private float volume;
     private bool muted;
     private bool optionsOpen;
+    private GameObject optionsInputBlocker;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Initialize()
@@ -123,7 +125,41 @@ public sealed class GameAudio : MonoBehaviour
 
     public static void OpenOptions()
     {
-        if (instance != null) instance.optionsOpen = true;
+        if (instance == null || instance.optionsOpen) return;
+
+        if (instance.optionsInputBlocker == null)
+            instance.optionsInputBlocker = instance.CreateOptionsInputBlocker();
+
+        instance.optionsOpen = true;
+        instance.optionsInputBlocker.SetActive(true);
+    }
+
+    private GameObject CreateOptionsInputBlocker()
+    {
+        // The IMGUI modal does not block raycasts to the Canvas-based menus.
+        var blocker = new GameObject("Audio Options Input Blocker", typeof(RectTransform),
+            typeof(Canvas), typeof(GraphicRaycaster));
+        blocker.transform.SetParent(transform, false);
+
+        var canvas = blocker.GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = short.MaxValue;
+
+        var backdrop = new GameObject("Transparent Backdrop", typeof(RectTransform), typeof(Image));
+        backdrop.transform.SetParent(blocker.transform, false);
+
+        var rect = backdrop.GetComponent<RectTransform>();
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = Vector2.zero;
+        rect.offsetMax = Vector2.zero;
+
+        var image = backdrop.GetComponent<Image>();
+        image.color = Color.clear;
+        image.raycastTarget = true;
+        image.canvasRenderer.cullTransparentMesh = false;
+
+        return blocker;
     }
 
     private void ApplySettings()
@@ -136,6 +172,7 @@ public sealed class GameAudio : MonoBehaviour
         if (!optionsOpen) return;
 
         optionsOpen = false;
+        optionsInputBlocker.SetActive(false);
         PlayerPrefs.SetFloat(VolumeKey, volume);
         PlayerPrefs.SetInt(MuteKey, muted ? 1 : 0);
         PlayerPrefs.Save();
