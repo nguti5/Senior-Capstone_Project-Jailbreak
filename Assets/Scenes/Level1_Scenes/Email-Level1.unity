@@ -3151,7 +3151,7 @@ MonoBehaviour:
   onPlayerLost:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1727948371}
+      - m_Target: {fileID: 4307618563777156139}
         m_TargetAssemblyTypeName: GameOverPanel, Assembly-CSharp
         m_MethodName: Show
         m_Mode: 1
@@ -3166,7 +3166,7 @@ MonoBehaviour:
   onPlayerFled:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1727948371}
+      - m_Target: {fileID: 4307618563777156139}
         m_TargetAssemblyTypeName: GameOverPanel, Assembly-CSharp
         m_MethodName: Show
         m_Mode: 1
@@ -4230,8 +4230,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1727948363}
   - component: {fileID: 1727948364}
-  - component: {fileID: 1727948372}
-  - component: {fileID: 1727948371}
   m_Layer: 0
   m_Name: EmailManager
   m_TagString: Untagged
@@ -4292,54 +4290,6 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   beginOnStart: 1
---- !u!114 &1727948371
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1727948362}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b9c6b2c8bc8031142b61d83757367191, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameOverPanel
-  panel: {fileID: 0}
-  playerController: {fileID: 2133202904}
-  playerInteractor: {fileID: 2133202904}
-  onContinue:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1727948372}
-        m_TargetAssemblyTypeName: RestartLevel, Assembly-CSharp
-        m_MethodName: Restart
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
---- !u!114 &1727948372
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1727948362}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b1ee1aeb18050334a98c44f37f845e71, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RestartLevel
-  progressPrefixes:
-  - l1m_
-  itemsToRemove: []
-  delay: 0.5
-  sceneToLoad: Email-Level1
-  spawnId: 
 --- !u!1 &1728353716
 GameObject:
   m_ObjectHideFlags: 0
@@ -6006,6 +5956,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1816884622231717227, guid: 1ed14e4c999b34a4080a94039b7bb2f5, type: 3}
   m_PrefabInstance: {fileID: 4307618563777156137}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4307618563777156139 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3932237275815128454, guid: 1ed14e4c999b34a4080a94039b7bb2f5, type: 3}
+  m_PrefabInstance: {fileID: 4307618563777156137}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9c6b2c8bc8031142b61d83757367191, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameOverPanel
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

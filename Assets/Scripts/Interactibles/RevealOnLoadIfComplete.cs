@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class RevealOnLoadIfComplete : MonoBehaviour
 {
-    [SerializeField] private string objectiveId = "l1_destroy_scam";
-    [SerializeField] private GameObject target;   // the hidden cat
+    [SerializeField] private string objectiveId;
+    [SerializeField] private GameObject target;
 
     private void Start()
     {
