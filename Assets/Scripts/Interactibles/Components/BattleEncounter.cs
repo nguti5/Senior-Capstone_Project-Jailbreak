@@ -6,7 +6,7 @@ public class BattleEncounter : MonoBehaviour
 {
     [Header("Enemy")]
     [SerializeField] private CreatureBase enemyCreature;
-    [SerializeField] private int enemyLevel = 5;
+    [Min(1)] [SerializeField] private int enemyLevel = 5;
 
     [Header("Behavior")]
     [Tooltip("Once a player wins, the encounter can't be started again.")]
