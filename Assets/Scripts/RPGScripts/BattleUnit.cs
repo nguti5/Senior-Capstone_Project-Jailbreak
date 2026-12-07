@@ -5,7 +5,7 @@ using DG.Tweening;
 public class BattleUnit : MonoBehaviour
 {
     public CreatureBase _base;
-    public int _level;
+    [Min(1)] public int _level;
     public bool _isPlayer;
     public Creature Creature{get;set;}
 

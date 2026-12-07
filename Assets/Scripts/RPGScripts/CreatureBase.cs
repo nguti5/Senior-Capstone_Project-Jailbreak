@@ -14,12 +14,12 @@ public class CreatureBase : ScriptableObject
     [SerializeField] private CreatureType type; public CreatureType Type => type;
 
     //Stats
-    [SerializeField] private int maxHP; public int MaxHP => maxHP;
-    [SerializeField] private int attack; public int Attack => attack;
-    [SerializeField] private int defense; public int Defense => defense;
-    [SerializeField] private int spAttack; public int SpAttack => spAttack;
-    [SerializeField] private int spDefense; public int SpDefense => spDefense;
-    [SerializeField] private int speed; public int Speed => speed;
+    [Min(1)] [SerializeField] private int maxHP; public int MaxHP => maxHP;
+    [Min(1)] [SerializeField] private int attack; public int Attack => attack;
+    [Min(1)] [SerializeField] private int defense; public int Defense => defense;
+    [Min(1)] [SerializeField] private int spAttack; public int SpAttack => spAttack;
+    [Min(1)] [SerializeField] private int spDefense; public int SpDefense => spDefense;
+    [Min(1)] [SerializeField] private int speed; public int Speed => speed;
 
     [SerializeField] private List<KnownAttack> knownAttacks;
 

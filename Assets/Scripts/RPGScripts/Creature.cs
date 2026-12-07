@@ -42,14 +42,17 @@ public class Creature
         }
     }
 
+    private int CalcStat(int baseStat) => 
+        Mathf.Max(1,Mathf.FloorToInt((baseStat * _level)/100.0f) + 1); //clamps stat values to avoid negative numbers
+
     //creature stats.
 
-    public int MaxHP => Mathf.FloorToInt((_base.MaxHP * _level)/20.0f)+10;
-    public int Attack => Mathf.FloorToInt((_base.Attack * _level)/100.0f)+1;
-    public int Defense => Mathf.FloorToInt((_base.Defense * _level)/100.0f)+1;
-    public int SpAttack => Mathf.FloorToInt((_base.SpAttack * _level)/100.0f)+1;
-    public int SpDefense => Mathf.FloorToInt((_base.SpDefense * _level)/100.0f)+1;
-    public int Speed => Mathf.FloorToInt((_base.Speed * _level)/100.0f)+1;
+    public int MaxHP     => Mathf.Max(1, Mathf.FloorToInt((_base.MaxHP * _level) / 20.0f) + 10);
+    public int Attack    => CalcStat(_base.Attack);
+    public int Defense   => CalcStat(_base.Defense);
+    public int SpAttack  => CalcStat(_base.SpAttack);
+    public int SpDefense => CalcStat(_base.SpDefense);
+    public int Speed     => CalcStat(_base.Speed);
 
     public bool IsDefending{set; get;}
 
