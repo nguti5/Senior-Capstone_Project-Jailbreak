@@ -13,6 +13,9 @@ public class ResumePoint : MonoBehaviour
     private void OnEnable() => SceneManager.sceneLoaded += OnSceneLoaded;
     private void OnDisable() => SceneManager.sceneLoaded -= OnSceneLoaded;
 
+    [Tooltip("Rooms where the checkpoint popup should not appear (the room is still saved)")]
+    [SerializeField] private string[] noPopupScenes = { "Tutorial" };
+
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         if (mode != LoadSceneMode.Single) return;   // ignore battles
@@ -31,6 +34,8 @@ public class ResumePoint : MonoBehaviour
         if (FindAnyObjectByType<PlayerController>() == null) yield break;
 
         SaveManager.SetResumeScene(sceneName);
+
+        if (System.Array.IndexOf(noPopupScenes, sceneName) >= 0) yield break;  // skip popups in list
 
         if (panel == null || !SaveManager.HasSave(SaveManager.CurrentSlot)) yield break;
 
